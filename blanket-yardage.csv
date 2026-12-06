@@ -1,0 +1,7 @@
+blanket,body_width_in,body_length_in,swatch_area_sq_in,swatch_yards,border_yards_per_in,skein_yards,body_yards,border_yards,total_yards_rounded_up,skeins
+Medium heart motif,40,50,100,80,0.5,220,1600,90,1690,8
+Large heart motif,50,60,100,80,0.5,220,2400,110,2510,12
+Baby blanket,36,36,100,80,0.5,220,1036.8,72,1109,6
+Double / full,80,90,100,80,0.5,220,5760,170,5930,27
+Oversized queen,90,100,100,80,0.5,220,7200,190,7390,34
+Square throw,50,50,100,80,0.5,220,2000,100,2100,10
