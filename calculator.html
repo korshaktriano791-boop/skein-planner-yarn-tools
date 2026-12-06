@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Blanket Yarn Calculator</title>
+<style>body{margin:2rem auto;padding:0 1rem;max-width:36rem;font:1rem/1.5 system-ui;color:#25251d;background:#f8f6ef}label{display:block;margin:.65rem 0}input,button{font:inherit}output{display:block;margin-top:1rem}</style>
+<h1>Blanket Yarn Calculator</h1>
+<p>Measure the rectangular body before edging. Replace the sample values with your own swatch measurements.</p>
+<form id="planner">
+<label>Width (in) <input name="width" type="number" value="50" min="0.01" step="any" required></label>
+<label>Length (in) <input name="length" type="number" value="60" min="0.01" step="any" required></label>
+<label>Swatch area (square in) <input name="area" type="number" value="100" min="0.01" step="any" required></label>
+<label>Swatch yarn (yd) <input name="swatch" type="number" value="80" min="0.01" step="any" required></label>
+<label>Border rate (yd per inch) <input name="border" type="number" value="0.5" min="0" step="any" required></label>
+<label>Finishing allowance (yd) <input name="extra" type="number" value="0" min="0" step="any" required></label>
+<label>Yards per skein <input name="skein" type="number" value="220" min="0.01" step="any" required></label>
+<button>Calculate</button><output id="estimate" aria-live="polite"></output>
+</form>
+<script>
+const form = document.querySelector("#planner");
+const estimate = document.querySelector("#estimate");
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  const number = name => form.elements.namedItem(name).valueAsNumber;
+  const width = number("width");
+  const length = number("length");
+  const body = width * length * number("swatch") / number("area");
+  const edge = 2 * (width + length) * number("border");
+  const total = body + edge + number("extra");
+  const skeins = Math.ceil(total / number("skein"));
+  estimate.textContent = Number.isFinite(skeins)
+    ? `Body: ${body.toFixed(2)} yd. Border: ${edge.toFixed(2)} yd. Total: ${total.toFixed(2)} yd. Skeins: ${skeins}.`
+    : "Enter smaller measurements.";
+});
+</script>
+</html>
